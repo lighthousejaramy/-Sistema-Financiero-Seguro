@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSecure | Sistema Financiero Seguro</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1628;
+    --surface: #141b2d;
+    --surface2: #1a2340;
+    --border: #1f2d4a;
+    --accent: #2563eb;
+    --accent2: #3b82f6;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #475569;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LOGIN ── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37,99,235,0.15) 0%, transparent 60%),
+      var(--bg);
+    position: relative;
+  }
+
+  .login-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    width: 440px;
+    position: relative;
+    box-shadow: 0 0 80px rgba(37,99,235,0.1), 0 25px 50px rgba(0,0,0,0.5);
+  }
+
+  .login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), #1d4ed8);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .login-logo h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .login-logo span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--green);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .login-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .login-sub {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(37,99,235,0.4); }
+
+  .demo-accounts {
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .demo-accounts p {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .demo-btn {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 6px;
+    transition: all 0.15s;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .demo-btn:hover { border-color: var(--accent); color: var(--text); }
+
+  .demo-role {
+    font-size: 11px;
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 2px 6px;
+    float: right;
+    letter-spacing: 0.5px;
+  }
+
+  .role-admin { color: var(--gold); }
+  .role-operator { color: var(--accent2); }
+  .role-auditor { color: var(--green); }
+  .role-viewer { color: var(--text3); }
+
+  .error-msg {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fca5a5;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  /* ── APP SHELL ── */
+  #app { display: none; min-height: 100vh; }
+
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sidebar-logo h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .sidebar-logo small {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--accent2);
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .user-info {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .user-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .user-name { font-size: 13px; font-weight: 500; }
+
+  .role-tag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  .tag-admin { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+  .tag-operator { background: rgba(37,99,235,0.15); color: var(--accent2); border: 1px solid rgba(37,99,235,0.3); }
+  .tag-auditor { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .tag-viewer { background: rgba(148,163,184,0.1); color: var(--text2); border: 1px solid var(--border); }
+
+  nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+
+  .nav-section {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 12px 6px;
+    margin-top: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text2);
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: rgba(37,99,235,0.15); color: var(--accent2); border: 1px solid rgba(37,99,235,0.2); }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .logout-btn {
+    width: 100%;
+    padding: 10px;
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.15);
+    border-radius: var(--radius-sm);
+    color: #fca5a5;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .logout-btn:hover { background: rgba(239,68,68,0.15); }
+
+  .main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+    padding: 32px;
+    background: var(--bg);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .page-title { font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+  .page-sub { font-size: 14px; color: var(--text2); margin-top: 4px; }
+
+  /* ── CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--border); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.3;
+  }
+
+  .stat-card.blue::before { background: var(--accent); }
+  .stat-card.green::before { background: var(--green); }
+  .stat-card.gold::before { background: var(--gold); }
+  .stat-card.purple::before { background: #7c3aed; }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-change {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .stat-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  /* ── TABLE ── */
+  .table-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .table-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-title { font-size: 16px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(31,45,74,0.5);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  tbody td:first-child { color: var(--text); font-weight: 500; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+  .badge-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+  .badge-blue { background: rgba(37,99,235,0.15); color: var(--accent2); border: 1px solid rgba(37,99,235,0.2); }
+  .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.2); }
+  .badge-gray { background: rgba(148,163,184,0.1); color: var(--text2); border: 1px solid var(--border); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    width: 480px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+
+  .modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+  /* ── SECURITY PANEL ── */
+  .security-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .security-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .security-item h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .security-list { list-style: none; }
+  .security-list li {
+    font-size: 12px;
+    color: var(--text2);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(31,45,74,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .security-list li:last-child { border-bottom: none; }
+  .security-list .check { color: var(--green); }
+  .security-list .warn { color: var(--gold); }
+
+  /* ── ACCESS TABLE ── */
+  .access-table-wrap { overflow-x: auto; }
+
+  .access-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .access-table th, .access-table td {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .access-table th {
+    background: var(--bg2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text3);
+    font-weight: 600;
+  }
+
+  .access-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg2);
+  }
+
+  .access-check { color: var(--green); font-size: 14px; }
+  .access-deny { color: var(--text3); font-size: 14px; }
+
+  /* Topbar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -32px -32px 32px;
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .breadcrumb { font-size: 13px; color: var(--text2); }
+  .breadcrumb span { color: var(--text); font-weight: 500; }
+
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .notification-btn {
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+    font-size: 16px;
+  }
+
+  .notif-dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    position: absolute;
+    top: 6px; right: 6px;
+  }
+
+  /* Loading */
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  .spinner {
+    width: 32px; height: 32px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Alert */
+  .alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: none;
+  }
+
+  .alert-success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: #6ee7b7; }
+  .alert-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; }
+
+  select.form-input option { background: var(--surface); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text3);
+  }
+
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; }
+
+  @media (max-width: 1200px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN SCREEN ═══════════ -->
+<div id="login-screen">
+  <div class="login-grid"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">🏦</div>
+      <div>
+        <h1>FinSecure</h1>
+        <span>Sistema Financiero AWS</span>
+      </div>
+    </div>
+
+    <div class="security-badge">
+      <span>🔒</span> Conexión cifrada TLS 1.3 • AWS
+    </div>
+
+    <div class="login-title">Acceso seguro al sistema</div>
+    <div class="login-sub">Ingresa tus credenciales para continuar</div>
+
+    <div class="error-msg" id="login-error">❌ Usuario o contraseña incorrectos</div>
+
+    <div class="form-group">
+      <label class="form-label">Usuario</label>
+      <input type="text" class="form-input" id="username" placeholder="Ingresa tu usuario" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Contraseña</label>
+      <input type="password" class="form-input" id="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-primary" onclick="login()">
+      🔑 Iniciar Sesión
+    </button>
+
+    <div class="demo-accounts">
+      <p>Cuentas de demostración</p>
+      <button class="demo-btn" onclick="fillDemo('admin','Admin@2024')">
+        👤 admin <span class="demo-role role-admin">ADMIN</span>
+      </button>
+      <button class="demo-btn" onclick="fillDemo('operador1','Admin@2024')">
+        👤 operador1 <span class="demo-role role-operator">OPERATOR</span>
+      </button>
+      <button class="demo-btn" onclick="fillDemo('auditor1','Admin@2024')">
+        👤 auditor1 <span class="demo-role role-auditor">AUDITOR</span>
+      </button>
+      <button class="demo-btn" onclick="fillDemo('cliente1','Admin@2024')">
+        👤 cliente1 <span class="demo-role role-viewer">VIEWER</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon" style="width:36px;height:36px;font-size:18px;">🏦</div>
+      <div>
+        <h2>FinSecure</h2>
+        <small>AWS Cloud</small>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <div class="user-avatar" id="user-avatar">A</div>
+      <div>
+        <div class="user-name" id="user-fullname">Usuario</div>
+        <div class="role-tag" id="user-role-tag">-</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-section">Principal</div>
+      <button class="nav-item active" onclick="showPage('dashboard')">
+        <span class="icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="showPage('accounts')">
+        <span class="icon">💳</span> Cuentas
+      </button>
+      <button class="nav-item" onclick="showPage('transactions')">
+        <span class="icon">↔️</span> Transacciones
+      </button>
+
+      <div class="nav-section">Seguridad</div>
+      <button class="nav-item" onclick="showPage('access-control')" id="nav-access">
+        <span class="icon">🛡️</span> Control de Accesos
+      </button>
+      <button class="nav-item" onclick="showPage('audit')" id="nav-audit">
+        <span class="icon">📋</span> Auditoría
+      </button>
+
+      <div class="nav-section" id="nav-admin-section">Administración</div>
+      <button class="nav-item" onclick="showPage('users')" id="nav-users">
+        <span class="icon">👥</span> Usuarios
+      </button>
+      <button class="nav-item" onclick="showPage('architecture')">
+        <span class="icon">☁️</span> Arquitectura AWS
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()">🚪 Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="breadcrumb">FinSecure › <span id="page-breadcrumb">Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="notification-btn">🔔<div class="notif-dot"></div></div>
+        <div style="font-size:12px;color:var(--text2);" id="topbar-time"></div>
+      </div>
+    </div>
+
+    <!-- ─── DASHBOARD ─── -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Dashboard</div>
+          <div class="page-sub">Resumen del sistema financiero seguro</div>
+        </div>
+        <button class="btn btn-secondary" onclick="loadDashboard()">🔄 Actualizar</button>
+      </div>
+
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-label">Usuarios Activos</div>
+          <div class="stat-value" id="stat-users">—</div>
+          <div class="stat-change">En el sistema</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">💳</div>
+          <div class="stat-label">Cuentas Activas</div>
+          <div class="stat-value" id="stat-accounts">—</div>
+          <div class="stat-change">Total operativas</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">↔️</div>
+          <div class="stat-label">Transacciones Hoy</div>
+          <div class="stat-value" id="stat-txtoday">—</div>
+          <div class="stat-change">En el día</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">💰</div>
+          <div class="stat-label">Balance Total</div>
+          <div class="stat-value" id="stat-balance">—</div>
+          <div class="stat-change">Soles peruanos</div>
+        </div>
+      </div>
+
+      <!-- Recent transactions -->
+      <div class="table-container">
+        <div class="table-header">
+          <div class="table-title">Últimas Transacciones</div>
+          <span class="badge badge-green">● En vivo</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Balance Post-tx</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-transactions">
+            <tr><td colspan="6"><div class="loading"><div class="spinner"></div>Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── ACCOUNTS ─── -->
+    <div id="page-accounts" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Cuentas</div>
+          <div class="page-sub">Gestión de cuentas financieras</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-account')" id="btn-new-account">+ Nueva Cuenta</button>
+      </div>
+
+      <div id="alert-accounts" class="alert"></div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>N° Cuenta</th>
+              <th>Titular</th>
+              <th>Tipo</th>
+              <th>Balance</th>
+              <th>Moneda</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-tbody">
+            <tr><td colspan="6"><div class="loading"><div class="spinner"></div>Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── TRANSACTIONS ─── -->
+    <div id="page-transactions" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Transacciones</div>
+          <div class="page-sub">Historial de movimientos financieros</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-transaction')" id="btn-new-tx">+ Nueva Transacción</button>
+      </div>
+
+      <div id="alert-tx" class="alert"></div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Referencia</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Descripción</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody">
+            <tr><td colspan="6"><div class="loading"><div class="spinner"></div>Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── ACCESS CONTROL ─── -->
+    <div id="page-access-control" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Control de Accesos (IAM)</div>
+          <div class="page-sub">Matriz de permisos por rol — RBAC</div>
+        </div>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-item">
+          <h4>🔒 Mecanismos de Seguridad Implementados</h4>
+          <ul class="security-list">
+            <li><span class="check">✅</span> JWT con expiración (8h)</li>
+            <li><span class="check">✅</span> Bcrypt hashing (salt 12)</li>
+            <li><span class="check">✅</span> Rate limiting (100 req/15min)</li>
+            <li><span class="check">✅</span> Helmet.js headers HTTP</li>
+            <li><span class="check">✅</span> CORS restringido por origen</li>
+            <li><span class="check">✅</span> SSL/TLS en RDS PostgreSQL</li>
+            <li><span class="check">✅</span> Auditoría de accesos (logs)</li>
+            <li><span class="check">✅</span> Validación de inputs</li>
+          </ul>
+        </div>
+        <div class="security-item">
+          <h4>☁️ Servicios AWS de Seguridad</h4>
+          <ul class="security-list">
+            <li><span class="check">✅</span> AWS IAM — roles y políticas</li>
+            <li><span class="check">✅</span> AWS Cognito — gestión usuarios</li>
+            <li><span class="check">✅</span> AWS WAF — firewall web</li>
+            <li><span class="check">✅</span> AWS Shield — protección DDoS</li>
+            <li><span class="check">✅</span> AWS KMS — cifrado de datos</li>
+            <li><span class="check">✅</span> AWS CloudTrail — auditoría cloud</li>
+            <li><span class="check">✅</span> VPC + Subnets privadas</li>
+            <li><span class="check">✅</span> Security Groups configurados</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Access matrix -->
+      <div class="table-container">
+        <div class="table-header">
+          <div class="table-title">Tabla de Control de Accesos — Matriz RBAC</div>
+        </div>
+        <div style="padding:20px;" class="access-table-wrap">
+          <table class="access-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Recurso / Acción</th>
+                <th>👑 Admin</th>
+                <th>⚙️ Operador</th>
+                <th>🔍 Auditor</th>
+                <th>👁️ Viewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" style="background:var(--bg2);font-weight:600;color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:1px;">👥 Gestión de Usuarios</td></tr>
+              <tr><td>Ver usuarios</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Crear usuarios</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Activar/desactivar usuarios</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Cambiar roles</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td colspan="5" style="background:var(--bg2);font-weight:600;color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:1px;">💳 Gestión de Cuentas</td></tr>
+              <tr><td>Ver todas las cuentas</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Ver cuentas propias</td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td></tr>
+              <tr><td>Crear cuentas</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Modificar cuentas</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td colspan="5" style="background:var(--bg2);font-weight:600;color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:1px;">↔️ Transacciones</td></tr>
+              <tr><td>Ver todas las transacciones</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Ver transacciones propias</td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td></tr>
+              <tr><td>Crear transacciones (depósito/retiro)</td><td><span class="access-check">✅</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td colspan="5" style="background:var(--bg2);font-weight:600;color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:1px;">📋 Auditoría y Reportes</td></tr>
+              <tr><td>Ver logs de auditoría</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Exportar reportes</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+              <tr><td>Ver dashboard estadísticas</td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td><td><span class="access-check">✅</span></td><td><span class="access-deny">✗</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── AUDIT ─── -->
+    <div id="page-audit" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Logs de Auditoría</div>
+          <div class="page-sub">Registro de todas las acciones del sistema</div>
+        </div>
+        <button class="btn btn-secondary" onclick="loadAuditLogs()">🔄 Actualizar</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Usuario</th>
+              <th>Acción</th>
+              <th>IP</th>
+              <th>Detalles</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody">
+            <tr><td colspan="6"><div class="loading"><div class="spinner"></div>Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── USERS ─── -->
+    <div id="page-users" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Gestión de Usuarios</div>
+          <div class="page-sub">Administración de accesos al sistema</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modal-user')">+ Nuevo Usuario</button>
+      </div>
+
+      <div id="alert-users" class="alert"></div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Nombre Completo</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="6"><div class="loading"><div class="spinner"></div>Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── ARCHITECTURE ─── -->
+    <div id="page-architecture" class="page">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Arquitectura AWS</div>
+          <div class="page-sub">Diagrama de red y componentes del sistema financiero</div>
+        </div>
+      </div>
+
+      <!-- Architecture diagram (SVG-based) -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:24px;">
+        <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;display:block;margin:0 auto;">
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/>
+            </marker>
+          </defs>
+
+          <!-- Internet zone -->
+          <rect x="10" y="10" width="860" height="80" rx="12" fill="none" stroke="#1f2d4a" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="30" y="30" fill="#475569" font-size="11" font-family="monospace">🌐 Internet / Usuarios</text>
+          <rect x="380" y="30" width="140" height="40" rx="8" fill="#1a2340" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="450" y="55" fill="#93c5fd" font-size="11" text-anchor="middle" font-family="monospace">Route 53 (DNS)</text>
+
+          <!-- AWS WAF -->
+          <rect x="370" y="115" width="160" height="40" rx="8" fill="#1a2340" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="450" y="140" fill="#fca5a5" font-size="11" text-anchor="middle" font-family="monospace">🛡️ AWS WAF + Shield</text>
+
+          <!-- ALB -->
+          <rect x="350" y="175" width="200" height="40" rx="8" fill="#1a2340" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="450" y="200" fill="#fcd34d" font-size="11" text-anchor="middle" font-family="monospace">⚖️ App Load Balancer</text>
+
+          <!-- Public Subnet -->
+          <rect x="20" y="240" width="860" height="260" rx="12" fill="rgba(15,22,40,0.8)" stroke="#1f2d4a" stroke-width="1.5"/>
+          <text x="40" y="262" fill="#475569" font-size="10" font-family="monospace">VPC — 10.0.0.0/16</text>
+
+          <!-- Public subnet boxes -->
+          <rect x="40" y="270" width="380" height="100" rx="8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="60" y="288" fill="#6ea8fe" font-size="10" font-family="monospace">Public Subnet (AZ-a / AZ-b)</text>
+          <rect x="60" y="295" width="140" height="55" rx="6" fill="#141b2d" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="130" y="322" fill="#93c5fd" font-size="11" text-anchor="middle" font-family="monospace">EC2 App</text>
+          <text x="130" y="337" fill="#6ea8fe" font-size="9" text-anchor="middle" font-family="monospace">Node.js API</text>
+          <rect x="240" y="295" width="140" height="55" rx="6" fill="#141b2d" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="310" y="322" fill="#93c5fd" font-size="11" text-anchor="middle" font-family="monospace">EC2 App</text>
+          <text x="310" y="337" fill="#6ea8fe" font-size="9" text-anchor="middle" font-family="monospace">Node.js API</text>
+
+          <!-- Private subnet -->
+          <rect x="460" y="270" width="400" height="100" rx="8" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="480" y="288" fill="#34d399" font-size="10" font-family="monospace">Private Subnet (Base de Datos)</text>
+          <rect x="480" y="295" width="155" height="55" rx="6" fill="#141b2d" stroke="#10b981" stroke-width="1.5"/>
+          <text x="558" y="322" fill="#6ee7b7" font-size="11" text-anchor="middle" font-family="monospace">RDS Primary</text>
+          <text x="558" y="337" fill="#34d399" font-size="9" text-anchor="middle" font-family="monospace">PostgreSQL</text>
+          <rect x="660" y="295" width="155" height="55" rx="6" fill="#141b2d" stroke="#6b7280" stroke-width="1.5"/>
+          <text x="737" y="322" fill="#9ca3af" font-size="11" text-anchor="middle" font-family="monospace">RDS Replica</text>
+          <text x="737" y="337" fill="#6b7280" font-size="9" text-anchor="middle" font-family="monospace">Read Replica</text>
+
+          <!-- AWS Services bottom -->
+          <rect x="40" y="385" width="180" height="50" rx="6" fill="#141b2d" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="130" y="408" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="monospace">🔑 AWS KMS</text>
+          <text x="130" y="422" fill="#a78bfa" font-size="9" text-anchor="middle" font-family="monospace">Cifrado datos</text>
+
+          <rect x="240" y="385" width="180" height="50" rx="6" fill="#141b2d" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="330" y="408" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="monospace">📋 CloudTrail</text>
+          <text x="330" y="422" fill="#a78bfa" font-size="9" text-anchor="middle" font-family="monospace">Auditoría AWS</text>
+
+          <rect x="440" y="385" width="180" height="50" rx="6" fill="#141b2d" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="530" y="408" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="monospace">👤 AWS Cognito</text>
+          <text x="530" y="422" fill="#a78bfa" font-size="9" text-anchor="middle" font-family="monospace">Gestión usuarios</text>
+
+          <rect x="640" y="385" width="200" height="50" rx="6" fill="#141b2d" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="740" y="408" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="monospace">📦 S3 + CloudFront</text>
+          <text x="740" y="422" fill="#a78bfa" font-size="9" text-anchor="middle" font-family="monospace">Frontend estático</text>
+
+          <!-- Arrows -->
+          <line x1="450" y1="70" x2="450" y2="113" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="450" y1="155" x2="450" y2="173" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="370" y1="195" x2="270" y2="270" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="530" y1="195" x2="360" y2="270" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="200" y1="350" x2="558" y2="293" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+          <line x1="558" y1="350" x2="660" y2="320" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+
+      <!-- Config table -->
+      <div class="table-container">
+        <div class="table-header"><div class="table-title">Tabla de Configuración AWS</div></div>
+        <table>
+          <thead><tr><th>Servicio AWS</th><th>Configuración</th><th>Propósito de Seguridad</th><th>Tier</th></tr></thead>
+          <tbody>
+            <tr><td>EC2 (t3.small)</td><td>2 instancias, Auto Scaling 2–6</td><td>Alta disponibilidad del API</td><td><span class="badge badge-blue">Compute</span></td></tr>
+            <tr><td>RDS PostgreSQL</td><td>Multi-AZ, SSL, cifrado KMS</td><td>BD con cifrado en reposo/tránsito</td><td><span class="badge badge-green">Database</span></td></tr>
+            <tr><td>Application Load Balancer</td><td>HTTPS (443), HTTP→HTTPS redirect</td><td>Distribución de carga y SSL termination</td><td><span class="badge badge-gold">Network</span></td></tr>
+            <tr><td>AWS WAF</td><td>Reglas OWASP Top 10</td><td>Protección contra inyecciones, XSS</td><td><span class="badge badge-red">Security</span></td></tr>
+            <tr><td>AWS Shield Standard</td><td>Habilitado por defecto</td><td>Protección DDoS básica</td><td><span class="badge badge-red">Security</span></td></tr>
+            <tr><td>AWS KMS</td><td>CMK para RDS y S3</td><td>Cifrado de datos sensibles</td><td><span class="badge badge-red">Security</span></td></tr>
+            <tr><td>AWS Cognito</td><td>User Pool + Identity Pool</td><td>Autenticación MFA</td><td><span class="badge badge-red">Security</span></td></tr>
+            <tr><td>VPC</td><td>10.0.0.0/16, 2 AZs</td><td>Aislamiento de red</td><td><span class="badge badge-blue">Network</span></td></tr>
+            <tr><td>S3 + CloudFront</td><td>HTTPS, Origin Access Control</td><td>Frontend sin exposición directa</td><td><span class="badge badge-blue">Storage</span></td></tr>
+            <tr><td>CloudTrail</td><td>Multi-región habilitado</td><td>Auditoría de toda la infraestructura</td><td><span class="badge badge-gold">Audit</span></td></tr>
+            <tr><td>Route 53</td><td>DNS failover</td><td>Disponibilidad ante fallas</td><td><span class="badge badge-blue">DNS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- New Account Modal -->
+<div class="modal-overlay" id="modal-account">
+  <div class="modal">
+    <div class="modal-title">Nueva Cuenta</div>
+    <div class="modal-sub">Crear cuenta bancaria para un usuario</div>
+    <div class="form-group">
+      <label class="form-label">Titular</label>
+      <input type="text" class="form-input" id="acc-owner" placeholder="Nombre completo">
+    </div>
+    <div class="two-col">
+      <div class="form-group">
+        <label class="form-label">Tipo de Cuenta</label>
+        <select class="form-input" id="acc-type">
+          <option value="savings">Ahorro</option>
+          <option value="checking">Corriente</option>
+          <option value="investment">Inversión</option>
+          <option value="credit">Crédito</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">User ID</label>
+        <input type="number" class="form-input" id="acc-userid" placeholder="ID usuario">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-account')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createAccount()" style="width:auto;">Crear Cuenta</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Transaction Modal -->
+<div class="modal-overlay" id="modal-transaction">
+  <div class="modal">
+    <div class="modal-title">Nueva Transacción</div>
+    <div class="modal-sub">Registrar movimiento financiero</div>
+    <div class="form-group">
+      <label class="form-label">ID de Cuenta</label>
+      <input type="number" class="form-input" id="tx-account" placeholder="ID de la cuenta">
+    </div>
+    <div class="two-col">
+      <div class="form-group">
+        <label class="form-label">Tipo</label>
+        <select class="form-input" id="tx-type">
+          <option value="deposit">Depósito</option>
+          <option value="withdrawal">Retiro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Monto (S/)</label>
+        <input type="number" class="form-input" id="tx-amount" placeholder="0.00" step="0.01">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción</label>
+      <input type="text" class="form-input" id="tx-desc" placeholder="Descripción de la transacción">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-transaction')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createTransaction()" style="width:auto;">Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- New User Modal -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-title">Nuevo Usuario</div>
+    <div class="modal-sub">Crear acceso al sistema financiero</div>
+    <div class="two-col">
+      <div class="form-group">
+        <label class="form-label">Usuario</label>
+        <input type="text" class="form-input" id="new-username" placeholder="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-input" id="new-password" placeholder="••••••••">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nombre Completo</label>
+      <input type="text" class="form-input" id="new-fullname" placeholder="Nombre completo">
+    </div>
+    <div class="two-col">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="new-email" placeholder="correo@empresa.pe">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Rol</label>
+        <select class="form-input" id="new-role">
+          <option value="viewer">Viewer</option>
+          <option value="operator">Operador</option>
+          <option value="auditor">Auditor</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-user')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createUser()" style="width:auto;">Crear Usuario</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONFIGURATION ─────────────────────────────────────────────────────
+const API_BASE = 'http://localhost:3001/api'; // Change for production
+
+// Demo data (used when API not available)
+const DEMO_DATA = {
+  users: [
+    { id:1, username:'admin', full_name:'Administrador Principal', email:'admin@financiero.pe', role:'admin', active:true },
+    { id:2, username:'operador1', full_name:'María López', email:'mlopez@financiero.pe', role:'operator', active:true },
+    { id:3, username:'auditor1', full_name:'Carlos Ramos', email:'cramos@financiero.pe', role:'auditor', active:true },
+    { id:4, username:'cliente1', full_name:'Juan Pérez', email:'jperez@financiero.pe', role:'viewer', active:true },
+  ],
+  accounts: [
+    { id:1, account_number:'ACC001-2024', owner_name:'Juan Pérez', account_type:'savings', balance:15750.50, currency:'PEN', status:'active' },
+    { id:2, account_number:'ACC002-2024', owner_name:'María López', account_type:'checking', balance:8200.00, currency:'PEN', status:'active' },
+    { id:3, account_number:'ACC003-2024', owner_name:'Carlos Ramos', account_type:'investment', balance:45000.00, currency:'PEN', status:'active' },
+  ],
+  transactions: [
+    { id:1, reference:'TXN001', account_number:'ACC001-2024', type:'deposit', amount:5000, description:'Depósito inicial', balance_after:5000, created_at:'2024-01-10T09:00:00Z' },
+    { id:2, reference:'TXN002', account_number:'ACC001-2024', type:'deposit', amount:10000, description:'Transferencia bancaria', balance_after:15000, created_at:'2024-01-12T11:30:00Z' },
+    { id:3, reference:'TXN003', account_number:'ACC001-2024', type:'deposit', amount:750.50, description:'Intereses mensuales', balance_after:15750.50, created_at:'2024-01-31T23:59:00Z' },
+    { id:4, reference:'TXN004', account_number:'ACC002-2024', type:'deposit', amount:8200, description:'Nómina Enero', balance_after:8200, created_at:'2024-01-31T12:00:00Z' },
+    { id:5, reference:'TXN005', account_number:'ACC003-2024', type:'deposit', amount:45000, description:'Inversión inicial', balance_after:45000, created_at:'2024-01-05T10:00:00Z' },
+  ],
+  audit: [
+    { id:1, username:'admin', action:'LOGIN', ip_address:'190.232.55.1', details:null, created_at: new Date().toISOString() },
+    { id:2, username:'operador1', action:'TRANSACTION', ip_address:'190.232.55.2', details:'{"tx_id":4,"type":"deposit","amount":8200}', created_at: new Date(Date.now()-60000).toISOString() },
+    { id:3, username:'admin', action:'CREATE_ACCOUNT', ip_address:'190.232.55.1', details:'{"account_id":3}', created_at: new Date(Date.now()-120000).toISOString() },
+  ],
+  stats: { activeUsers:4, activeAccounts:3, transactionsToday:5, totalBalance:68950.50 }
+};
+
+// ─── STATE ──────────────────────────────────────────────────────────────
+let currentUser = null;
+let token = null;
+let currentPage = 'dashboard';
+
+// ─── AUTH ───────────────────────────────────────────────────────────────
+function fillDemo(u, p) {
+  document.getElementById('username').value = u;
+  document.getElementById('password').value = p;
+}
+
+async function login() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+
+  if (!username || !password) { errEl.style.display='block'; errEl.textContent='⚠️ Ingresa usuario y contraseña'; return; }
+
+  // Try real API first
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+      signal: AbortSignal.timeout(3000)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      token = data.token;
+      currentUser = data.user;
+      enterApp();
+      return;
+    }
+  } catch (_) {}
+
+  // Demo mode
+  const demoUser = DEMO_DATA.users.find(u => u.username === username);
+  if (demoUser && password === 'Admin@2024') {
+    token = 'demo-token';
+    currentUser = demoUser;
+    enterApp();
+  } else {
+    errEl.style.display = 'block';
+    errEl.textContent = '❌ Usuario o contraseña incorrectos. Usa las cuentas demo.';
+  }
+}
+
+function enterApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  // Set user info
+  document.getElementById('user-avatar').textContent = currentUser.full_name?.[0] || currentUser.username?.[0];
+  document.getElementById('user-fullname').textContent = currentUser.full_name || currentUser.username;
+  const roleTag = document.getElementById('user-role-tag');
+  const roleLabels = { admin:'👑 Admin', operator:'⚙️ Operador', auditor:'🔍 Auditor', viewer:'👁️ Viewer' };
+  const roleCss = { admin:'tag-admin', operator:'tag-operator', auditor:'tag-auditor', viewer:'tag-viewer' };
+  roleTag.textContent = roleLabels[currentUser.role] || currentUser.role;
+  roleTag.className = 'role-tag ' + (roleCss[currentUser.role] || '');
+
+  // Permissions
+  const isPrivileged = ['admin','auditor'].includes(currentUser.role);
+  const isAdmin = currentUser.role === 'admin';
+  if (!isPrivileged) { document.getElementById('nav-access').style.display='none'; document.getElementById('nav-audit').style.display='none'; }
+  if (!isAdmin) { document.getElementById('nav-users').style.display='none'; document.getElementById('nav-admin-section').style.display='none'; document.getElementById('btn-new-account').style.display='none'; }
+  if (!['admin','operator'].includes(currentUser.role)) document.getElementById('btn-new-tx').style.display='none';
+
+  loadDashboard();
+  startClock();
+}
+
+function logout() {
+  currentUser = null; token = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+document.getElementById('password').addEventListener('keypress', e => { if (e.key==='Enter') login(); });
+
+// ─── API HELPER ──────────────────────────────────────────────────────────
+async function api(path, method='GET', body=null) {
+  try {
+    const opts = {
+      method,
+      headers: { 'Content-Type':'application/json', Authorization:`Bearer ${token}` },
+      signal: AbortSignal.timeout(4000)
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(`${API_BASE}${path}`, opts);
+    if (res.ok) return await res.json();
+  } catch (_) {}
+  return null;
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  event?.currentTarget?.classList.add('active');
+  currentPage = name;
+  document.getElementById('page-breadcrumb').textContent = {
+    dashboard:'Dashboard', accounts:'Cuentas', transactions:'Transacciones',
+    'access-control':'Control de Accesos', audit:'Auditoría', users:'Usuarios', architecture:'Arquitectura AWS'
+  }[name] || name;
+
+  if (name==='dashboard') loadDashboard();
+  else if (name==='accounts') loadAccounts();
+  else if (name==='transactions') loadTransactions();
+  else if (name==='audit') loadAuditLogs();
+  else if (name==='users') loadUsers();
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────
+async function loadDashboard() {
+  const stats = await api('/dashboard/stats') || DEMO_DATA.stats;
+  document.getElementById('stat-users').textContent = stats.activeUsers;
+  document.getElementById('stat-accounts').textContent = stats.activeAccounts;
+  document.getElementById('stat-txtoday').textContent = stats.transactionsToday;
+  document.getElementById('stat-balance').textContent = 'S/ '+Number(stats.totalBalance).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  const txs = await api('/transactions') || DEMO_DATA.transactions;
+  const tbody = document.getElementById('dashboard-transactions');
+  if (!txs || txs.length===0) { tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">Sin transacciones</div></div></td></tr>'; return; }
+  tbody.innerHTML = txs.slice(0,8).map(t => `
+    <tr>
+      <td><span style="font-family:monospace;font-size:12px;">${t.reference||'TXN'+t.id}</span></td>
+      <td>${t.account_number||'—'}</td>
+      <td><span class="badge ${t.type==='deposit'?'badge-green':'badge-red'}">${t.type==='deposit'?'⬆ Depósito':'⬇ Retiro'}</span></td>
+      <td style="font-family:monospace;font-weight:500;color:${t.type==='deposit'?'var(--green)':'#fca5a5'}">S/ ${Number(t.amount).toLocaleString('es-PE',{minimumFractionDigits:2})}</td>
+      <td style="font-family:monospace;font-size:12px;">S/ ${Number(t.balance_after).toLocaleString('es-PE',{minimumFractionDigits:2})}</td>
+      <td style="font-size:12px;">${new Date(t.created_at).toLocaleDateString('es-PE')}</td>
+    </tr>`).join('');
+}
+
+// ─── ACCOUNTS ────────────────────────────────────────────────────────────
+async function loadAccounts() {
+  const accs = await api('/accounts') || DEMO_DATA.accounts;
+  const tbody = document.getElementById('accounts-tbody');
+  if (!accs || accs.length===0) { tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💳</div><div class="empty-text">Sin cuentas</div></div></td></tr>'; return; }
+  const typeLabel = {savings:'Ahorro', checking:'Corriente', investment:'Inversión', credit:'Crédito'};
+  tbody.innerHTML = accs.map(a=>`
+    <tr>
+      <td><span style="font-family:monospace;">${a.account_number}</span></td>
+      <td>${a.owner_name}</td>
+      <td><span class="badge badge-blue">${typeLabel[a.account_type]||a.account_type}</span></td>
+      <td style="font-family:monospace;font-weight:600;color:var(--green)">S/ ${Number(a.balance).toLocaleString('es-PE',{minimumFractionDigits:2})}</td>
+      <td>${a.currency||'PEN'}</td>
+      <td><span class="badge ${a.status==='active'?'badge-green':'badge-gray'}">${a.status==='active'?'● Activa':'Suspendida'}</span></td>
+    </tr>`).join('');
+}
+
+async function createAccount() {
+  const owner = document.getElementById('acc-owner').value;
+  const type = document.getElementById('acc-type').value;
+  const uid = document.getElementById('acc-userid').value;
+  if (!owner || !type) return;
+  const result = await api('/accounts','POST',{account_type:type,owner_name:owner,user_id:uid||1});
+  if (result) { closeModal('modal-account'); showAlert('alert-accounts','✅ Cuenta creada exitosamente','success'); loadAccounts(); }
+  else {
+    // Demo mode
+    DEMO_DATA.accounts.push({id:Date.now(),account_number:'ACC'+Date.now(),owner_name:owner,account_type:type,balance:0,currency:'PEN',status:'active'});
+    closeModal('modal-account'); showAlert('alert-accounts','✅ Cuenta creada (modo demo)','success'); loadAccounts();
+  }
+}
+
+// ─── TRANSACTIONS ────────────────────────────────────────────────────────
+async function loadTransactions() {
+  const txs = await api('/transactions') || DEMO_DATA.transactions;
+  const tbody = document.getElementById('tx-tbody');
+  if (!txs || txs.length===0) { tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">↔️</div><div class="empty-text">Sin transacciones</div></div></td></tr>'; return; }
+  tbody.innerHTML = txs.map(t=>`
+    <tr>
+      <td><span style="font-family:monospace;font-size:12px;">${t.reference||'TXN'+t.id}</span></td>
+      <td style="font-size:12px;">${t.account_number||'ACC#'+t.account_id}</td>
+      <td><span class="badge ${t.type==='deposit'?'badge-green':'badge-red'}">${t.type==='deposit'?'⬆ Depósito':'⬇ Retiro'}</span></td>
+      <td style="font-family:monospace;font-weight:600;color:${t.type==='deposit'?'var(--green)':'#fca5a5'}">S/ ${Number(t.amount).toLocaleString('es-PE',{minimumFractionDigits:2})}</td>
+      <td style="font-size:12px;">${t.description||'—'}</td>
+      <td style="font-size:12px;">${new Date(t.created_at).toLocaleDateString('es-PE')}</td>
+    </tr>`).join('');
+}
+
+async function createTransaction() {
+  const account_id = document.getElementById('tx-account').value;
+  const type = document.getElementById('tx-type').value;
+  const amount = document.getElementById('tx-amount').value;
+  const description = document.getElementById('tx-desc').value;
+  if (!account_id || !amount) return;
+  const result = await api('/transactions','POST',{account_id:parseInt(account_id),type,amount:parseFloat(amount),description});
+  if (result) { closeModal('modal-transaction'); showAlert('alert-tx','✅ Transacción registrada','success'); loadTransactions(); }
+  else {
+    // Demo
+    const acc = DEMO_DATA.accounts.find(a=>a.id===parseInt(account_id));
+    if (acc) {
+      const newBal = type==='deposit' ? acc.balance+parseFloat(amount) : acc.balance-parseFloat(amount);
+      acc.balance = Math.max(0, newBal);
+      DEMO_DATA.transactions.unshift({id:Date.now(),reference:'TXN'+Date.now(),account_number:acc.account_number,type,amount:parseFloat(amount),description,balance_after:acc.balance,created_at:new Date().toISOString()});
+    }
+    closeModal('modal-transaction'); showAlert('alert-tx','✅ Transacción registrada (modo demo)','success'); loadTransactions();
+  }
+}
+
+// ─── AUDIT ───────────────────────────────────────────────────────────────
+async function loadAuditLogs() {
+  const logs = await api('/audit-logs') || DEMO_DATA.audit;
+  const tbody = document.getElementById('audit-tbody');
+  const actionColors = { LOGIN:'badge-green', LOGOUT:'badge-gray', TRANSACTION:'badge-blue', CREATE_ACCOUNT:'badge-gold', ACTIVATE_USER:'badge-green', DEACTIVATE_USER:'badge-red' };
+  tbody.innerHTML = logs.map(l=>`
+    <tr>
+      <td style="font-family:monospace;font-size:12px;">#${l.id}</td>
+      <td>${l.username||'—'}</td>
+      <td><span class="badge ${actionColors[l.action]||'badge-gray'}">${l.action}</span></td>
+      <td style="font-family:monospace;font-size:12px;">${l.ip_address||'—'}</td>
+      <td style="font-family:monospace;font-size:11px;color:var(--text3);">${l.details?JSON.stringify(l.details).slice(0,40):'—'}</td>
+      <td style="font-size:12px;">${new Date(l.created_at).toLocaleString('es-PE')}</td>
+    </tr>`).join('');
+}
+
+// ─── USERS ───────────────────────────────────────────────────────────────
+async function loadUsers() {
+  const users = await api('/users') || DEMO_DATA.users;
+  const tbody = document.getElementById('users-tbody');
+  const roleCss = { admin:'badge-gold', operator:'badge-blue', auditor:'badge-green', viewer:'badge-gray' };
+  const roleLabel = { admin:'👑 Admin', operator:'⚙️ Operador', auditor:'🔍 Auditor', viewer:'👁️ Viewer' };
+  tbody.innerHTML = users.map(u=>`
+    <tr>
+      <td><span style="font-family:monospace;">${u.username}</span></td>
+      <td>${u.full_name}</td>
+      <td style="font-size:12px;">${u.email}</td>
+      <td><span class="badge ${roleCss[u.role]||'badge-gray'}">${roleLabel[u.role]||u.role}</span></td>
+      <td><span class="badge ${u.active?'badge-green':'badge-red'}">${u.active?'● Activo':'Inactivo'}</span></td>
+      <td>
+        <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="toggleUser(${u.id},${!u.active})">${u.active?'🚫 Desactivar':'✅ Activar'}</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function toggleUser(id, active) {
+  const result = await api(`/users/${id}/status`,'PATCH',{active});
+  if (result) { showAlert('alert-users', `✅ Usuario ${active?'activado':'desactivado'}`, 'success'); loadUsers(); }
+  else {
+    const u = DEMO_DATA.users.find(x=>x.id===id);
+    if (u) u.active = active;
+    showAlert('alert-users', `✅ Estado actualizado (modo demo)`, 'success'); loadUsers();
+  }
+}
+
+async function createUser() {
+  const body = {
+    username: document.getElementById('new-username').value,
+    password: document.getElementById('new-password').value,
+    full_name: document.getElementById('new-fullname').value,
+    email: document.getElementById('new-email').value,
+    role: document.getElementById('new-role').value,
+  };
+  const result = await api('/users','POST',body);
+  if (result) { closeModal('modal-user'); showAlert('alert-users','✅ Usuario creado','success'); loadUsers(); }
+  else {
+    DEMO_DATA.users.push({...body,id:Date.now(),active:true});
+    closeModal('modal-user'); showAlert('alert-users','✅ Usuario creado (modo demo)','success'); loadUsers();
+  }
+}
+
+// ─── UTILITIES ───────────────────────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target===m) m.classList.remove('open'); });
+});
+
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = `alert alert-${type}`;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display='none'; }, 4000);
+}
+
+function startClock() {
+  const el = document.getElementById('topbar-time');
+  setInterval(() => {
+    el.textContent = new Date().toLocaleTimeString('es-PE');
+  }, 1000);
+}
+
+// Init
+document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
+</script>
+</body>
+</html>
